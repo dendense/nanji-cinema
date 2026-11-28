@@ -1,0 +1,159 @@
+/* ==========================================================================
+   Dens-UI theme layer (from ../dens-ui/src/styles/dens-ui.css, v0.2.0),
+   re-tokened to the blue and white of the 汝、星のごとく banner.
+
+   The @theme mapping, radii, elevations and keyframes are Dens-UI's own.
+   The Mars Green / Hermès orange values are replaced by colours sampled
+   from the film's key art and scoped to `.dens-nanji`, so the faithful clone at /clone keeps
+   the template's shadcn tokens untouched.
+   ========================================================================== */
+
+.dens-nanji {
+  --radius: 0.125rem;
+
+  /* The banner's sky: haze white ground, paper-white panels */
+  --background: #f5f9fc;
+  --foreground: #0f2740;
+  --surface: #eaf2f8;
+  --card: #ffffff;
+  --card-foreground: #0f2740;
+  --popover: #0f2740;
+  --popover-foreground: #ffffff;
+
+  /* Evening blue: actions, the active scene */
+  --brand: #2b5f94;
+  --brand-foreground: #ffffff;
+  --primary: #2b5f94;
+  --primary-foreground: #ffffff;
+
+  --secondary: #dce8f2;
+  --secondary-foreground: #0f2740;
+  --muted: #e6eef5;
+  --muted-foreground: #4b6378;
+  --accent: #e3eef7;
+  --accent-foreground: #0f2740;
+
+  /* Hoodie blue: secondary emphasis; sky: soft fills */
+  --highlight: #2b5f94;
+  --highlight-foreground: #ffffff;
+  --soft: #c9dfec;
+  --soft-foreground: #1d4a75;
+  --success: #c9dfec;
+  --success-foreground: #1d4a75;
+  --warning: #dce8f2;
+  --warning-foreground: #1d4a75;
+  --info: #5087b0;
+  --info-foreground: #ffffff;
+  --destructive: #a42423;
+  --destructive-foreground: #ffffff;
+
+  --border: #d3e1ec;
+  --input: #c2d5e4;
+  --ring: #5087b0;
+
+  --rail: #0f2740;
+  --rail-foreground: #ffffff;
+
+  --elevation-panel: 0 1px 2px rgb(15 39 64 / 0.06), 0 14px 34px -18px rgb(15 39 64 / 0.28);
+  --elevation-raised: 0 2px 6px rgb(15 39 64 / 0.08), 0 24px 50px -22px rgb(15 39 64 / 0.4);
+
+  /* Film-only tokens */
+  --nj-night: #0f2740;
+  --nj-evening: #2b5f94;
+  --nj-hoodie: #5087b0;
+  --nj-sky: #c9dfec;
+  --nj-haze: #f5f9fc;
+}
+
+@theme inline {
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-brand: var(--brand);
+  --color-brand-foreground: var(--brand-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-highlight: var(--highlight);
+  --color-highlight-foreground: var(--highlight-foreground);
+  --color-soft: var(--soft);
+  --color-soft-foreground: var(--soft-foreground);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-info: var(--info);
+  --color-info-foreground: var(--info-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-chart-up: var(--chart-up);
+  --color-chart-down: var(--chart-down);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-rail: var(--rail);
+  --color-rail-foreground: var(--rail-foreground);
+
+  --radius-sm: calc(var(--radius) - 6px);
+  --radius-md: calc(var(--radius) - 4px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 14px);
+
+  --shadow-panel: var(--elevation-panel);
+  --shadow-raised: var(--elevation-raised);
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --animate-pop-in: dens-pop-in 180ms cubic-bezier(0.16, 1, 0.3, 1);
+  --animate-pop-out: dens-pop-out 120ms ease-in forwards;
+  --animate-fade-in: dens-fade-in 180ms ease-out;
+  --animate-fade-out: dens-fade-out 120ms ease-in forwards;
+  --animate-shimmer: dens-shimmer 1.6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  --animate-eq: dens-eq 0.9s ease-in-out infinite;
+}
+
+@keyframes dens-pop-in {
+  from { opacity: 0; transform: translateY(4px) scale(0.97); }
+}
+@keyframes dens-pop-out {
+  to { opacity: 0; transform: translateY(2px) scale(0.98); }
+}
+@keyframes dens-fade-in {
+  from { opacity: 0; }
+}
+@keyframes dens-fade-out {
+  to { opacity: 0; }
+}
+@keyframes dens-shimmer {
+  from { background-position: 150% 0; }
+  to { background-position: -50% 0; }
+}
+@keyframes dens-eq {
+  0%, 100% { transform: scaleY(0.35); }
+  50% { transform: scaleY(1); }
+}
+

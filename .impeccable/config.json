@@ -1,0 +1,53 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "design-system-font",
+        "value": "*",
+        "files": [
+          "src/components/sites/nanji/nanji.css"
+        ],
+        "createdAt": "2026-11-28T01:04:24.525Z",
+        "reason": "build thread: /clone is the deliberate 1:1 clone of nanji.toho-movie.jp (user's /web-clone request); its CSS/fonts are the source site's own, and DESIGN.md documents only the redesign at /"
+      },
+      {
+        "rule": "design-system-color",
+        "value": "*",
+        "files": [
+          "src/components/sites/nanji/nanji.css"
+        ],
+        "createdAt": "2026-11-28T01:04:24.540Z",
+        "reason": "build thread: /clone is the deliberate 1:1 clone of nanji.toho-movie.jp (user's /web-clone request); its CSS/fonts are the source site's own, and DESIGN.md documents only the redesign at /"
+      },
+      {
+        "rule": "design-system-font-size",
+        "value": "*",
+        "files": [
+          "src/components/sites/nanji/nanji.css"
+        ],
+        "createdAt": "2026-11-28T01:04:24.554Z",
+        "reason": "build thread: /clone is the deliberate 1:1 clone of nanji.toho-movie.jp (user's /web-clone request); its CSS/fonts are the source site's own, and DESIGN.md documents only the redesign at /"
+      },
+      {
+        "rule": "design-system-radius",
+        "value": "*",
+        "files": [
+          "src/components/sites/nanji/nanji.css"
+        ],
+        "createdAt": "2026-11-28T01:04:24.570Z",
+        "reason": "build thread: /clone is the deliberate 1:1 clone of nanji.toho-movie.jp (user's /web-clone request); its CSS/fonts are the source site's own, and DESIGN.md documents only the redesign at /"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "*",
+        "files": [
+          "src/app/clone/page.tsx"
+        ],
+        "createdAt": "2026-11-28T01:04:24.585Z",
+        "reason": "build thread: /clone is the deliberate 1:1 clone of nanji.toho-movie.jp (user's /web-clone request); its CSS/fonts are the source site's own, and DESIGN.md documents only the redesign at /"
+      }
+    ]
+  }
+}

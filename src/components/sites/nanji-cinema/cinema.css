@@ -1,0 +1,720 @@
+/*
+  汝、星のごとく — six scenes that dissolve into one another.
+  Palette sampled from the film's key art; photographs always keep their
+  native aspect ratio (width/height attributes + height:auto, never cover).
+*/
+
+.nj-root {
+  --nj-bar: 60px;
+  --nj-pad: clamp(16px, 4vw, 64px);
+  --nj-ease: cubic-bezier(0.16, 1, 0.3, 1);
+
+  position: relative;
+  display: grid;
+  grid-template-rows: var(--nj-bar) minmax(0, 1fr) var(--nj-bar);
+  height: 100svh;
+  overflow: hidden;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-nj-gothic), sans-serif;
+  font-feature-settings: "palt";
+  caret-color: var(--nj-evening);
+  scrollbar-color: color-mix(in srgb, var(--nj-hoodie) 45%, transparent) transparent;
+}
+
+.nj-root ::selection {
+  background: color-mix(in srgb, var(--nj-hoodie) 30%, transparent);
+  color: inherit;
+}
+
+.nj-root :focus-visible {
+  outline: 2px solid var(--nj-hoodie);
+  outline-offset: 2px;
+}
+
+/* ---------------------------------------------------------------- bars */
+
+.nj-bar {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-inline: var(--nj-pad);
+}
+
+.nj-wordmark {
+  font-family: var(--font-nj-mincho), serif;
+  font-weight: 700;
+  font-size: 17px;
+  letter-spacing: 0.14em;
+  white-space: nowrap;
+}
+
+.nj-scenes-nav {
+  display: flex;
+  gap: clamp(10px, 1.8vw, 28px);
+}
+
+.nj-scenes-nav button {
+  position: relative;
+  padding: 8px 0;
+  font-family: var(--font-nj-mincho), serif;
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: var(--muted-foreground);
+  transition: color 250ms;
+  cursor: pointer;
+}
+
+/* English menu labels: Latin wants tighter tracking than kana */
+.nj-scenes-nav[lang="en"] button {
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+}
+
+.nj-scenes-nav button:hover {
+  color: var(--foreground);
+}
+
+.nj-scenes-nav button[aria-current="true"] {
+  color: var(--nj-evening);
+}
+
+.nj-scenes-nav button[aria-current="true"]::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 2px;
+  height: 2px;
+  background: var(--nj-evening);
+}
+
+.nj-progress {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.nj-progress span {
+  width: 22px;
+  height: 2px;
+  background: var(--input);
+  transition: background 400ms, width 400ms var(--nj-ease);
+}
+
+.nj-progress span[data-on="true"] {
+  width: 44px;
+  background: var(--nj-evening);
+}
+
+.nj-hints {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11.5px;
+  letter-spacing: 0.06em;
+  color: var(--muted-foreground);
+}
+
+/* the night scene turns the bars to white type */
+.nj-root[data-night="true"] {
+  background: var(--nj-night);
+}
+
+.nj-root[data-night="true"] .nj-bar {
+  color: #fff;
+}
+
+.nj-root[data-night="true"] .nj-scenes-nav button {
+  color: rgb(255 255 255 / 0.62);
+}
+
+.nj-root[data-night="true"] .nj-scenes-nav button[aria-current="true"] {
+  color: #fff;
+}
+
+.nj-root[data-night="true"] .nj-scenes-nav button[aria-current="true"]::after,
+.nj-root[data-night="true"] .nj-progress span[data-on="true"] {
+  background: #fff;
+}
+
+.nj-root[data-night="true"] .nj-progress span {
+  background: rgb(255 255 255 / 0.25);
+}
+
+.nj-root[data-night="true"] .nj-hints {
+  color: rgb(255 255 255 / 0.66);
+}
+
+.nj-root[data-night="true"] .nj-hints kbd {
+  background: transparent;
+  color: #fff;
+  border-color: rgb(255 255 255 / 0.3);
+  box-shadow: none;
+}
+
+.nj-root {
+  transition: background-color 900ms var(--nj-ease);
+}
+
+/* ---------------------------------------------------------------- stage and the cut */
+
+.nj-stage {
+  position: relative;
+  min-height: 0;
+}
+
+.nj-scene {
+  position: absolute;
+  inset: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: clamp(12px, 2.6vh, 32px) var(--nj-pad) clamp(16px, 3vh, 36px);
+  scrollbar-width: thin;
+}
+
+.nj-scene--night {
+  background: var(--nj-night);
+  color: #fff;
+}
+
+/* outgoing: the cut dissolves into haze */
+.nj-scene[data-state="out"] {
+  pointer-events: none;
+  animation: nj-out 650ms cubic-bezier(0.4, 0, 1, 1) both;
+}
+
+@keyframes nj-out {
+  to {
+    opacity: 0;
+    filter: blur(10px);
+    transform: scale(1.015);
+  }
+}
+
+/* incoming: haze clears, elements rise in reading order */
+.nj-scene[data-state="in"] {
+  animation: nj-in 900ms var(--nj-ease) backwards;
+}
+
+@keyframes nj-in {
+  from {
+    opacity: 0;
+    filter: blur(14px);
+  }
+}
+
+.nj-scene[data-state="in"] .nj-rise {
+  animation: nj-rise 1000ms var(--nj-ease) backwards;
+  animation-delay: calc(220ms + var(--d, 0) * 95ms);
+}
+
+@keyframes nj-rise {
+  from {
+    opacity: 0;
+    transform: translateY(calc(var(--nj-dir, 1) * 22px));
+  }
+}
+
+/* the white veil between cuts, like the film's hazy light */
+.nj-veil {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  background: radial-gradient(120% 90% at 50% 40%, #ffffff 0%, var(--nj-haze) 60%, var(--nj-sky) 140%);
+  opacity: 0;
+}
+
+.nj-veil[data-on="true"] {
+  animation: nj-veil 1000ms ease-in-out both;
+}
+
+@keyframes nj-veil {
+  45% { opacity: 0.85; }
+  100% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nj-scene[data-state="out"] { animation: nj-fade-out 160ms linear both; }
+  .nj-scene[data-state="in"] { animation: nj-fade-in 160ms linear backwards; }
+  .nj-scene[data-state="in"] .nj-rise,
+  .nj-veil[data-on="true"] { animation: none; }
+}
+
+@keyframes nj-fade-out { to { opacity: 0; } }
+@keyframes nj-fade-in { from { opacity: 0; } }
+
+/* ---------------------------------------------------------------- photographs: never cropped */
+
+.nj-photo {
+  margin: 0;
+  min-width: 0;
+}
+
+.nj-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* paper-white mat and a hairline: the frame, never a crop */
+.nj-photo > img {
+  box-sizing: content-box;
+}
+
+.nj-photo:has(> img) {
+  background: #ffffff;
+  padding: clamp(5px, 0.55vw, 9px);
+  border: 1px solid var(--border);
+}
+
+.nj-photo:has(> img) figcaption {
+  margin-top: 6px;
+}
+
+.nj-photo figcaption {
+  margin-top: 8px;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  color: var(--muted-foreground);
+}
+
+.nj-scene--night .nj-photo figcaption {
+  color: rgb(255 255 255 / 0.7);
+}
+
+/* justified rows: each photo's flex-grow is its aspect ratio, so a row
+   shares one height and every image stays whole */
+.nj-row {
+  display: flex;
+  gap: clamp(8px, 1vw, 14px);
+}
+
+.nj-row > .nj-photo {
+  flex: var(--ar) 1 0;
+}
+
+/* ---------------------------------------------------------------- lettering */
+
+.nj-title-v {
+  writing-mode: vertical-rl;
+  font-family: var(--font-nj-mincho), serif;
+  /* the banner's lettering is light and airy, not a bold heading */
+  font-weight: 500;
+  /* seven characters at ~1.25em each must fit the stage height in one column */
+  font-size: clamp(34px, min(5.2vw, 9svh), 66px);
+  letter-spacing: 0.24em;
+  white-space: nowrap;
+  line-height: 1.2;
+  color: var(--nj-evening);
+}
+
+.nj-catch-v {
+  writing-mode: vertical-rl;
+  font-family: var(--font-nj-mincho), serif;
+  font-weight: 500;
+  font-size: clamp(16px, 1.7vw, 23px);
+  letter-spacing: 0.26em;
+  line-height: 1.9;
+  color: var(--nj-evening);
+}
+
+.nj-h {
+  font-family: var(--font-nj-mincho), serif;
+  font-weight: 700;
+  font-size: clamp(22px, 2.6vw, 36px);
+  letter-spacing: 0.14em;
+  line-height: 1.35;
+  text-wrap: balance;
+}
+
+.nj-lead {
+  font-family: var(--font-nj-mincho), serif;
+  font-weight: 500;
+  font-size: clamp(14px, 1.15vw, 17px);
+  letter-spacing: 0.08em;
+  line-height: 2.05;
+  text-wrap: pretty;
+}
+
+.nj-label {
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  color: var(--muted-foreground);
+}
+
+.nj-scene--night .nj-label {
+  color: rgb(255 255 255 / 0.7);
+}
+
+.nj-tcy {
+  text-combine-upright: all;
+}
+
+.nj-root rt {
+  font-family: var(--font-nj-gothic), sans-serif;
+  font-size: 0.45em;
+  letter-spacing: 0.04em;
+  font-weight: 500;
+}
+
+.nj-nowrap {
+  display: inline-block;
+}
+
+/* plain links only: Dens-UI components (data-slot) keep their own colours */
+.nj-root a:not([data-slot]) {
+  color: inherit;
+  text-underline-offset: 0.25em;
+  text-decoration-thickness: 1px;
+  text-decoration-color: var(--nj-hoodie);
+}
+
+.nj-links {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 1.3em;
+  row-gap: 0.3em;
+}
+
+/* ---------------------------------------------------------------- scene layouts */
+
+.nj-open {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(20px, 4vw, 64px);
+  height: 100%;
+  max-width: 1500px;
+  margin-inline: auto;
+}
+
+.nj-open-art {
+  display: grid;
+  gap: 14px;
+  justify-items: center;
+  align-self: center;
+}
+
+.nj-open-art .nj-photo {
+  /* the whole key art fits the stage height, never cropped */
+  width: min(100%, calc((100svh - 2 * var(--nj-bar) - 170px) * 1.765));
+}
+
+.nj-open-side {
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: flex-start;
+  gap: clamp(14px, 1.6vw, 26px);
+  height: min(100%, 640px);
+}
+
+.nj-story {
+  display: grid;
+  align-content: center;
+  gap: clamp(16px, 3vh, 36px);
+  min-height: 100%;
+  max-width: 1380px;
+  margin-inline: auto;
+}
+
+.nj-story-text {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: end;
+  gap: clamp(16px, 3vw, 48px);
+}
+
+.nj-rows {
+  display: grid;
+  gap: clamp(8px, 1vw, 14px);
+  /* two justified rows are ~0.34x their width tall: size them to the stage */
+  width: min(100%, calc((100svh - 2 * var(--nj-bar) - 440px) * 2.9));
+  margin-inline: auto;
+}
+
+.nj-trailer {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: clamp(12px, 2.2vh, 24px);
+  min-height: 100%;
+}
+
+.nj-player {
+  position: relative;
+  width: min(100%, 980px, calc((100svh - 2 * var(--nj-bar) - 230px) * 16 / 9));
+  aspect-ratio: 16 / 9;
+  background: #000;
+  box-shadow: 0 30px 70px -30px rgb(0 0 0 / 0.8);
+}
+
+.nj-player img,
+.nj-player iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* the poster frame is 16:9 like the player, so it is shown whole */
+.nj-player img {
+  object-fit: contain;
+}
+
+.nj-player-play {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+
+.nj-tabs [data-slot="tabs-list"] {
+  height: auto;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px clamp(14px, 2vw, 28px);
+  border-bottom-color: rgb(255 255 255 / 0.22);
+}
+
+.nj-tabs [data-slot="tabs-trigger"] {
+  height: auto;
+  padding: 8px 2px;
+  font-family: var(--font-nj-mincho), serif;
+  font-size: 14px;
+  letter-spacing: 0.12em;
+  color: rgb(255 255 255 / 0.66);
+}
+
+.nj-tabs [data-slot="tabs-trigger"]:hover,
+.nj-tabs [data-slot="tabs-trigger"][data-state="active"] {
+  color: #fff;
+}
+
+.nj-tabs [data-slot="tabs-trigger"][data-state="active"] {
+  border-bottom-color: #fff;
+}
+
+.nj-cast {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: clamp(16px, 3vw, 48px);
+  align-items: center;
+  min-height: 100%;
+  max-width: 1400px;
+  margin-inline: auto;
+}
+
+.nj-cast-grid {
+  display: grid;
+  gap: clamp(14px, 2.2vh, 26px);
+}
+
+.nj-cast-leads {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, min(340px, calc((100svh - 2 * var(--nj-bar) - 290px) * 0.55 * 1.38))));
+  justify-content: center;
+  gap: clamp(12px, 1.6vw, 24px);
+}
+
+.nj-cast-rest {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: clamp(8px, 1vw, 16px);
+}
+
+.nj-person {
+  margin: 0;
+  display: grid;
+  gap: 6px;
+  align-content: start;
+  cursor: default;
+  border-radius: 2px;
+}
+
+.nj-person img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: filter 500ms var(--nj-ease);
+}
+
+.nj-person:hover img,
+.nj-person:focus-visible img {
+  filter: brightness(1.06) saturate(1.06);
+}
+
+.nj-person-role {
+  font-family: var(--font-nj-mincho), serif;
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 0.08em;
+  line-height: 1.5;
+}
+
+.nj-person-actor {
+  font-size: 11.5px;
+  letter-spacing: 0.12em;
+  color: var(--muted-foreground);
+}
+
+.nj-person--lead .nj-person-role {
+  font-size: clamp(16px, 1.5vw, 21px);
+}
+
+.nj-person--lead .nj-person-actor {
+  font-size: 13px;
+}
+
+.nj-music {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  gap: clamp(20px, 3.2vw, 56px);
+  align-items: center;
+  min-height: 100%;
+  max-width: 1320px;
+  margin-inline: auto;
+}
+
+.nj-book {
+  display: grid;
+  grid-template-columns: minmax(0, 0.62fr) minmax(0, 1fr);
+  gap: clamp(14px, 1.8vw, 28px);
+  align-items: end;
+}
+
+.nj-credits {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 6px 22px;
+  font-size: 15px;
+  letter-spacing: 0.08em;
+}
+
+.nj-credits dt {
+  font-size: 12px;
+  color: var(--muted-foreground);
+  padding-top: 0.2em;
+}
+
+.nj-credits dd {
+  font-family: var(--font-nj-mincho), serif;
+  font-weight: 600;
+}
+
+.nj-rule {
+  height: 1px;
+  background: var(--border);
+}
+
+.nj-close {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: clamp(20px, 3.4vw, 60px);
+  align-items: center;
+  min-height: 100%;
+  max-width: 1320px;
+  margin-inline: auto;
+}
+
+.nj-legal {
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  line-height: 1.8;
+  color: var(--muted-foreground);
+}
+
+.nj-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------------------------------------------------------------- narrow screens */
+
+@media (max-width: 860px) {
+  .nj-root {
+    --nj-bar: 54px;
+  }
+
+  .nj-scenes-nav,
+  .nj-hints {
+    display: none;
+  }
+
+  .nj-open {
+    grid-template-columns: 1fr;
+    align-content: center;
+    height: auto;
+    min-height: 100%;
+  }
+
+  .nj-open-art .nj-photo {
+    width: 100%;
+  }
+
+  .nj-open-side {
+    height: auto;
+    justify-content: center;
+    order: -1;
+  }
+
+  .nj-title-v {
+    font-size: 38px;
+  }
+
+  .nj-story-text,
+  .nj-cast,
+  .nj-music,
+  .nj-close {
+    grid-template-columns: 1fr;
+  }
+
+  /* rows of whole photos become a two-up grid; wide frames span both */
+  .nj-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .nj-row > .nj-photo[data-wide="true"] {
+    grid-column: span 2;
+  }
+
+  .nj-cast-leads {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  /* single column: rows hug their content instead of stretching to the scene */
+  .nj-cast {
+    align-content: start;
+  }
+
+  /* seven supporting players: a centred 4 + 3, nobody left alone */
+  .nj-cast-rest {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .nj-cast-rest > * {
+    width: calc((100% - 3 * clamp(8px, 1vw, 16px)) / 4);
+  }
+
+  .nj-player {
+    width: 100%;
+  }
+
+  .nj-rows {
+    width: 100%;
+  }
+}

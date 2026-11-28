@@ -1,0 +1,419 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-28T01:03:23.182532+00:00",
+  "title": "Design System: 汝、星のごとく — Denslab cinematic study",
+  "extensions": {
+    "colorMeta": {
+      "night-blue": {
+        "role": "tertiary",
+        "displayName": "Night Blue",
+        "canonical": "#0f2740",
+        "tonalRamp": [
+          "#040c13",
+          "#081420",
+          "#0a1b2d",
+          "#0d2238",
+          "#0f2740",
+          "#576879",
+          "#9fa9b3",
+          "#dbdfe2"
+        ]
+      },
+      "evening-blue": {
+        "role": "primary",
+        "displayName": "Evening Blue",
+        "canonical": "#2b5f94",
+        "tonalRamp": [
+          "#0d1c2c",
+          "#16304a",
+          "#1e4268",
+          "#265482",
+          "#2b5f94",
+          "#6b8fb4",
+          "#aabfd4",
+          "#dfe7ef"
+        ]
+      },
+      "deep-hoodie-blue": {
+        "role": "secondary",
+        "displayName": "Deep Hoodie Blue",
+        "canonical": "#1d4a75",
+        "tonalRamp": [
+          "#091623",
+          "#0e253a",
+          "#143452",
+          "#1a4167",
+          "#1d4a75",
+          "#61809e",
+          "#a5b7c8",
+          "#dde4ea"
+        ]
+      },
+      "hoodie-blue": {
+        "role": "secondary",
+        "displayName": "Hoodie Blue",
+        "canonical": "#5087b0",
+        "tonalRamp": [
+          "#182835",
+          "#284458",
+          "#385e7b",
+          "#46779b",
+          "#5087b0",
+          "#84abc8",
+          "#b9cfdf",
+          "#e5edf3"
+        ]
+      },
+      "sky": {
+        "role": "neutral",
+        "displayName": "Sky",
+        "canonical": "#c9dfec",
+        "tonalRamp": [
+          "#3c4347",
+          "#647076",
+          "#8d9ca5",
+          "#b1c4d0",
+          "#c9dfec",
+          "#d9e9f2",
+          "#e9f2f7",
+          "#f7fafc"
+        ]
+      },
+      "mist": {
+        "role": "neutral",
+        "displayName": "Mist",
+        "canonical": "#dce8f2",
+        "tonalRamp": [
+          "#424649",
+          "#6e7479",
+          "#9aa2a9",
+          "#c2ccd5",
+          "#dce8f2",
+          "#e6eff6",
+          "#f1f6fa",
+          "#fafcfd"
+        ]
+      },
+      "haze-white": {
+        "role": "neutral",
+        "displayName": "Haze White",
+        "canonical": "#f5f9fc",
+        "tonalRamp": [
+          "#4a4b4c",
+          "#7a7c7e",
+          "#acaeb0",
+          "#d8dbde",
+          "#f5f9fc",
+          "#f8fbfd",
+          "#fbfdfe",
+          "#fefeff"
+        ]
+      },
+      "pale-surface": {
+        "role": "neutral",
+        "displayName": "Pale Surface",
+        "canonical": "#eaf2f8",
+        "tonalRamp": [
+          "#46494a",
+          "#75797c",
+          "#a4a9ae",
+          "#ced5da",
+          "#eaf2f8",
+          "#f0f6fa",
+          "#f7fafc",
+          "#fcfdfe"
+        ]
+      },
+      "paper-white": {
+        "role": "neutral",
+        "displayName": "Paper White",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#4c4c4c",
+          "#808080",
+          "#b2b2b2",
+          "#e0e0e0",
+          "#ffffff",
+          "#ffffff",
+          "#ffffff",
+          "#ffffff"
+        ]
+      },
+      "slate-ink": {
+        "role": "neutral",
+        "displayName": "Slate Ink",
+        "canonical": "#4b6378",
+        "tonalRamp": [
+          "#161e24",
+          "#26323c",
+          "#344554",
+          "#42576a",
+          "#4b6378",
+          "#8192a0",
+          "#b7c1c9",
+          "#e4e8eb"
+        ]
+      },
+      "hairline": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "#d3e1ec",
+        "tonalRamp": [
+          "#3f4447",
+          "#6a7076",
+          "#949ea5",
+          "#bac6d0",
+          "#d3e1ec",
+          "#e0eaf2",
+          "#edf3f7",
+          "#f8fafc"
+        ]
+      },
+      "input-line": {
+        "role": "neutral",
+        "displayName": "Input Line",
+        "canonical": "#c2d5e4",
+        "tonalRamp": [
+          "#3a4044",
+          "#616a72",
+          "#8895a0",
+          "#abbbc9",
+          "#c2d5e4",
+          "#d4e2ec",
+          "#e7eef4",
+          "#f6f9fb"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The vertical title 汝、星のごとく only; light, evening blue."
+      },
+      "catchphrase": {
+        "displayName": "Catchphrase",
+        "purpose": "Vertical catchphrase beside the title."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "One scene headline per scene."
+      },
+      "body": {
+        "displayName": "Narration",
+        "purpose": "Story narration and leads."
+      },
+      "title": {
+        "displayName": "Role Name",
+        "purpose": "Cast role names with ruby."
+      },
+      "nav": {
+        "displayName": "Scene Nav",
+        "purpose": "Scene names and Mincho buttons."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Captions, credits terms, notes, legal (Gothic)."
+      }
+    },
+    "shadows": [
+      {
+        "name": "raised",
+        "value": "0 2px 6px rgb(15 39 64 / 0.08), 0 24px 50px -22px rgb(15 39 64 / 0.4)",
+        "purpose": "The scene's one large primary Button."
+      },
+      {
+        "name": "player",
+        "value": "0 30px 70px -30px rgb(0 0 0 / 0.8)",
+        "purpose": "Trailer frame on the night scene."
+      },
+      {
+        "name": "panel",
+        "value": "0 1px 2px rgb(15 39 64 / 0.06), 0 14px 34px -18px rgb(15 39 64 / 0.28)",
+        "purpose": "Dens-UI panel elevation; unused on scene content."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-cut",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Incoming scene clear, element rise, progress width, nav background."
+      },
+      {
+        "name": "cut-out",
+        "value": "650ms cubic-bezier(0.4, 0, 1, 1): opacity 0, blur 10px, scale 1.015",
+        "purpose": "Outgoing scene dissolves into haze."
+      },
+      {
+        "name": "cut-in",
+        "value": "900ms ease-cut from opacity 0, blur 14px",
+        "purpose": "Incoming scene clears."
+      },
+      {
+        "name": "veil",
+        "value": "1000ms ease-in-out, peak opacity 0.85 at 45%; radial #ffffff → haze → sky",
+        "purpose": "White haze between cuts."
+      },
+      {
+        "name": "rise",
+        "value": "1000ms ease-cut, translateY ±22px, delay 220ms + 95ms per reading-order step",
+        "purpose": "Scene elements enter in reading order; direction follows navigation."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "160ms linear crossfade; no rise, no veil",
+        "purpose": "prefers-reduced-motion: reduce."
+      },
+      {
+        "name": "night-ground",
+        "value": "background-color 900ms ease-cut",
+        "purpose": "Root ground fades to night blue for 予告."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "phone",
+        "value": "860px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The scene's one main action (上映劇場を探す): evening blue, square, Mincho, raised.",
+      "html": "<button class=\"ds-btn-primary\">上映劇場を探す <svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M7 7h10v10\"/><path d=\"M7 17 17 7\"/></svg></button>",
+      "css": ".ds-btn-primary{display:inline-flex;align-items:center;gap:8px;height:56px;padding:0 32px;border:0;border-radius:0;background:#2b5f94;color:#fff;font-family:'Shippori Mincho B1',serif;font-weight:600;font-size:16px;letter-spacing:.16em;box-shadow:0 2px 6px rgb(15 39 64/.08),0 24px 50px -22px rgb(15 39 64/.4);cursor:pointer;transition:background-color 150ms ease-out,transform 150ms ease-out}.ds-btn-primary:hover{background:rgb(43 95 148/.9)}.ds-btn-primary:focus-visible{outline:2px solid #5087b0;outline-offset:2px}.ds-btn-primary:active{transform:translateY(1px)}"
+    },
+    {
+      "name": "Button on Night",
+      "kind": "button",
+      "refersTo": "button-on-night",
+      "description": "Paper-white action on the night-blue trailer scene (play, top-bar 上映劇場).",
+      "html": "<div class=\"ds-night\"><button class=\"ds-btn-night\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M6 4l14 8-14 8z\"/></svg>特報②を再生</button></div>",
+      "css": ".ds-night{background:#0f2740;padding:32px}.ds-btn-night{display:inline-flex;align-items:center;gap:8px;height:56px;padding:0 32px;border:0;border-radius:0;background:#fff;color:#0f2740;font-family:'Shippori Mincho B1',serif;font-weight:600;font-size:15px;letter-spacing:.14em;cursor:pointer;transition:background-color 150ms ease-out}.ds-btn-night:hover{background:#c9dfec}.ds-btn-night:focus-visible{outline:2px solid #5087b0;outline-offset:2px}"
+    },
+    {
+      "name": "Outline Button",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Secondary link-out (原作情報): evening-blue line, no fill, sky on hover.",
+      "html": "<button class=\"ds-btn-outline\">原作情報</button>",
+      "css": ".ds-btn-outline{display:inline-flex;align-items:center;height:32px;padding:0 14px;border:1px solid #2b5f94;border-radius:0;background:transparent;color:#2b5f94;font-size:13px;font-weight:600;letter-spacing:.1em;cursor:pointer;transition:background-color 150ms ease-out}.ds-btn-outline:hover{background:#c9dfec}.ds-btn-outline:focus-visible{outline:2px solid #5087b0;outline-offset:2px}"
+    },
+    {
+      "name": "Badges",
+      "kind": "chip",
+      "refersTo": "badge-outline",
+      "description": "Square outline badge for the festival selection; night-blue badge for the rating.",
+      "html": "<span class=\"ds-badge\">第31回 釜山国際映画祭 正式出品</span> <span class=\"ds-badge ds-badge-night\">PG12</span>",
+      "css": ".ds-badge{display:inline-flex;align-items:center;padding:2px 10px;border:1px solid #5087b0;border-radius:0;color:#2b5f94;font-size:12px;font-weight:600;line-height:20px;letter-spacing:.06em}.ds-badge-night{background:#0f2740;border-color:#0f2740;color:#fff;letter-spacing:.1em}"
+    },
+    {
+      "name": "Scene Nav",
+      "kind": "nav",
+      "refersTo": "",
+      "description": "Top bar: Mincho wordmark, scene names with an evening-blue underline on the active one.",
+      "html": "<nav class=\"ds-nav\"><span class=\"ds-wordmark\">汝、星のごとく</span><button>序</button><button aria-current=\"true\">物語</button><button>予告</button><button>登場人物</button></nav>",
+      "css": ".ds-nav{display:flex;align-items:center;gap:24px;height:60px;padding:0 32px;background:#f5f9fc;color:#0f2740}.ds-wordmark{font-family:'Shippori Mincho B1',serif;font-weight:700;font-size:17px;letter-spacing:.14em;margin-right:24px}.ds-nav button{position:relative;padding:8px 0;border:0;background:none;font-family:'Shippori Mincho B1',serif;font-size:13.5px;font-weight:600;letter-spacing:.14em;color:#4b6378;cursor:pointer;transition:color 250ms}.ds-nav button:hover{color:#0f2740}.ds-nav button[aria-current=true]{color:#2b5f94}.ds-nav button[aria-current=true]::after{content:'';position:absolute;left:0;right:0;bottom:2px;height:2px;background:#2b5f94}.ds-nav button:focus-visible{outline:2px solid #5087b0;outline-offset:2px}"
+    },
+    {
+      "name": "Photo Mat",
+      "kind": "card",
+      "refersTo": "photo-mat",
+      "description": "Every photograph shown whole: paper-white mat, 1px hairline, height auto, caption below.",
+      "html": "<figure class=\"ds-mat\"><div class=\"ds-mat-img\"></div><figcaption>今治・2008</figcaption></figure>",
+      "css": ".ds-mat{margin:0;width:280px;background:#fff;padding:8px;border:1px solid #d3e1ec}.ds-mat-img{aspect-ratio:3/2;background:linear-gradient(#c9dfec,#5087b0)}.ds-mat figcaption{margin-top:6px;font-size:12px;letter-spacing:.12em;color:#4b6378}"
+    },
+    {
+      "name": "Vertical Title",
+      "kind": "custom",
+      "refersTo": "",
+      "description": "Light Mincho title and catchphrase set vertically in evening blue.",
+      "html": "<div class=\"ds-vt\"><h1>汝、星のごとく</h1><p>愛する人のために、<br>人生を誤りたい。</p></div>",
+      "css": ".ds-vt{display:flex;flex-direction:row-reverse;gap:20px;height:420px;padding:16px;background:#f5f9fc}.ds-vt h1{margin:0;writing-mode:vertical-rl;font-family:'Shippori Mincho B1',serif;font-weight:500;font-size:48px;letter-spacing:.24em;line-height:1.2;color:#2b5f94}.ds-vt p{margin:0;writing-mode:vertical-rl;font-family:'Shippori Mincho B1',serif;font-weight:500;font-size:19px;letter-spacing:.26em;line-height:1.9;color:#2b5f94}"
+    },
+    {
+      "name": "Cast Tooltip",
+      "kind": "custom",
+      "refersTo": "tooltip",
+      "description": "Night-blue square memo shown on hover/focus of a portrait.",
+      "html": "<div class=\"ds-tip\">瀬戸内の島で育った高校生。</div>",
+      "css": ".ds-tip{display:inline-block;max-width:18rem;padding:8px 12px;border-radius:0;background:#0f2740;color:#fff;font-family:'Shippori Mincho B1',serif;font-size:13px;line-height:1.625;letter-spacing:.025em}"
+    },
+    {
+      "name": "Kbd Hint",
+      "kind": "custom",
+      "refersTo": "",
+      "description": "Bottom-bar key hints; square, pale surface.",
+      "html": "<span class=\"ds-hints\"><kbd class=\"ds-kbd\">↑</kbd><kbd class=\"ds-kbd\">↓</kbd> またはスクロールで次のシーンへ</span>",
+      "css": ".ds-hints{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;letter-spacing:.06em;color:#4b6378}.ds-kbd{display:inline-flex;align-items:center;justify-content:center;height:24px;min-width:24px;padding:0 6px;border:1px solid #d3e1ec;border-radius:0;background:#eaf2f8;font-family:ui-monospace,monospace;font-size:11px;color:#4b6378;box-shadow:0 1px 0 #d3e1ec}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Hazy Sky Cut",
+    "overview": "The site is the film retold as six full-screen scenes (序, 物語, 予告, 登場人物, 主題歌・原作, 劇場へ) that dissolve into one another like cuts in a trailer. There is no long scroll and no book metaphor: a slim top bar, one stage, a slim bottom bar, and between scenes a dissolve into white haze. The palette is the banner's sky, sampled from the key art: haze and paper whites as ground, a ladder of blues for type and action, one night-blue scene for the trailer.\n\nThe photographs carry the film. Every still, portrait and key art is shown whole at its native aspect ratio, framed by a paper-white mat and a hairline the way a print is framed, never cropped, masked or set as a cover background. Lettering is Mincho, light and widely tracked; the title runs vertically in evening blue, as Japanese reads on the banner. The Dens-UI components (Button, Tabs, Badge, Tooltip, Kbd) recede: square-cornered, blue on white, wearing the film's colours instead of the library's own.\n\nThe world rejects a cropped full-bleed key-art hero over a long stack of sections, and it rejects the book/manuscript presentation the user turned down.",
+    "keyCharacteristics": [
+      "Six fixed-height scenes, one stage, scene cuts driven by wheel, swipe, keys and nav.",
+      "Blue and white only: haze white ground, evening blue actions, night blue type and the one dark scene.",
+      "Photographs whole, matted in paper white with a 1px hairline.",
+      "Mincho lettering, light display weight, wide tracking, vertical title and catchphrase.",
+      "Square Dens-UI components, flat except for the raised primary action."
+    ],
+    "rules": [
+      {
+        "name": "The Banner Sky Rule",
+        "body": "Every colour on the page is a white or a blue from the key art. No warm accent, no gradient beyond the veil's white-to-sky haze.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Night Rule",
+        "body": "Exactly one scene (予告) is night blue. On it the bars invert: type, active nav underline and progress turn white, inactive nav to white at 62%, labels and captions to white at 70%, Kbd loses its fill. Every other scene stays on haze white.",
+        "section": "colors"
+      },
+      {
+        "name": "The Light Title Rule",
+        "body": "The display title is set light (500) with wide tracking in evening blue, like the banner's airy lettering. Never bold, never night blue.",
+        "section": "typography"
+      },
+      {
+        "name": "The Vertical Voice Rule",
+        "body": "Title and catchphrase run vertically (vertical-rl); two-digit numbers inside vertical or display Japanese use text-combine-upright (15).",
+        "section": "typography"
+      },
+      {
+        "name": "The No Eyebrow Rule",
+        "body": "No small label sits above a heading. A scene opens on its headline or its photograph.",
+        "section": "typography"
+      },
+      {
+        "name": "The Whole Photograph Rule",
+        "body": "Images are sized by width with `height: auto` and their real width/height attributes; layout adapts to the photograph, never the reverse. No `object-fit: cover`, no fixed-ratio crop boxes, no masks. The only `contain` is the 16:9 trailer poster inside the 16:9 player.",
+        "section": "layout"
+      },
+      {
+        "name": "The Mat Not Shadow Rule",
+        "body": "A photograph is lifted by its paper-white mat and hairline, not by a drop shadow.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** show every photograph whole: real width/height, `height: auto`, paper-white mat (`mat`) and 1px `hairline` border.",
+      "**Do** build photo groups as justified rows with flex-grow equal to each image's aspect ratio.",
+      "**Do** set the title light (500), widely tracked (0.24em), vertical, in evening blue.",
+      "**Do** keep components square (`rounded-none`) and in the film's blues and whites.",
+      "**Do** colour Dens-UI components with the `text-[color:var(--…)]` form so tailwind-merge keeps the size utility and the colour both.",
+      "**Do** scope plain-link styling to `a:not([data-slot])` so Dens-UI components keep their own colours.",
+      "**Do** change scenes with the dissolve-to-haze cut and give it a 160ms crossfade under reduced motion.",
+      "**Do** invert the bars to white on the one night-blue scene."
+    ],
+    "donts": [
+      "**Don't** crop, mask or `object-fit: cover` a photograph, or set one as a full-bleed background.",
+      "**Don't** turn the page into a book, manuscript or long scrolling brochure.",
+      "**Don't** introduce a warm accent or a colour outside the banner's whites and blues.",
+      "**Don't** put an eyebrow label above a heading.",
+      "**Don't** bold the display title.",
+      "**Don't** add a second night scene or round the components."
+    ]
+  }
+}
