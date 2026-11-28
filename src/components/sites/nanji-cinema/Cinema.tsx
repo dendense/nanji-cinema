@@ -7,6 +7,7 @@ import { Kbd } from "@/components/ui/kbd";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { THEATERS_URL } from "../nanji/content";
 import { SCENES, SCENE_BODIES, TRAILERS, type SceneCtx } from "./scenes";
+import { FloatingSong } from "./FloatingSong";
 import "./cinema.css";
 
 /** How long a cut takes; input is ignored meanwhile so one gesture = one cut. */
@@ -235,6 +236,9 @@ export function Cinema() {
             </Button>
           </div>
         </footer>
+
+        {/* The theme song pauses itself while a trailer is playing. */}
+        <FloatingSong hold={playing} />
       </div>
     </TooltipProvider>
   );
